@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hermandadsanjuanpadul.github.io/HermandadDeSanJuan/sitemap.xml
