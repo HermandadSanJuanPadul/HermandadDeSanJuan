@@ -473,6 +473,8 @@
 	</div>
 	<p class="cuenta-texto" id="cuenta-texto">para el Viernes Santo</p>
 	<!-- Aviso de la festividad: se oculta solo a partir del 28 de diciembre -->
+	<!-- Felicitación de Navidad: se muestra solo del 24 de diciembre al 6 de enero -->
+	<p class="aviso-fiesta" id="aviso-navidad" style="display:none">Feliz Navidad y próspero año 2027</p>
 	<p class="aviso-fiesta" id="aviso-fiesta">27 de diciembre · Festividad de San Juan Evangelista, nuestro Titular</p>
 </header>
 
@@ -646,7 +648,7 @@
 </section>
 
 <footer>
-	© 2026 Hermandad de San Juan Evangelista · El Padul
+	© <span id="anio">2026</span> Hermandad de San Juan Evangelista · El Padul
 </footer>
 
 <script>
@@ -671,6 +673,11 @@
 	if (new Date() >= new Date(2026, 11, 28)) {
 		document.getElementById('aviso-fiesta').style.display = 'none';
 	}
+	var hoy = new Date();
+	if (hoy >= new Date(2026, 11, 24) && hoy < new Date(2027, 0, 7)) {
+		document.getElementById('aviso-navidad').style.display = 'inline-block';
+	}
+	document.getElementById('anio').textContent = hoy.getFullYear();
 
 	function actualizar() {
 		var ahora = new Date();
